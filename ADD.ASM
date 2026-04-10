@@ -1,0 +1,22 @@
+;1) 8-bit Addition
+
+.ORG 8000H
+START:
+        CLR C
+        MOV R0,#00H
+        MOV DPTR,#9000H
+        MOVX A,@DPTR
+        MOV R1,A
+        INC DPTR
+        MOVX A,@DPTR
+        ADD A,R1
+        JNC L1
+        INC R0
+L1:
+        INC DPTR
+        MOVX @DPTR,A
+        MOV A,R0
+        INC DPTR
+        MOVX @DPTR,A
+END
+
